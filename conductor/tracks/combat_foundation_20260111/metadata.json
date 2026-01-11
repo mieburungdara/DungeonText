@@ -1,0 +1,8 @@
+{
+  "track_id": "combat_foundation_20260111",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-01-11T12:01:00Z",
+  "updated_at": "2026-01-11T12:01:00Z",
+  "description": "Implementasi Sistem Pertarungan Dasar: Spawning Entitas dan Logika Gerak AI Awal"
+}
