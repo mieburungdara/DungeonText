@@ -286,12 +286,20 @@ func _on_stop_button_pressed():
 
 func _initiate_transition(next_location_id: String, direction: String):
 	print("[TransitMap] Transitioning to: " + next_location_id)
+
+	# MEMBERSIHKAN MONSTER LAMA (Cleanup)
+	for monster in active_monsters:
+		if is_instance_valid(monster):
+			monster.queue_free()
+	active_monsters.clear()
+
 	WorldManager.current_map_id = next_location_id
 	WorldManager.last_direction_entered = direction
 	WorldManager.advance_time(1)
 
 	_load_current_location()
 	_setup_player_visual()
+	# Monster baru akan di-spawn otomatis di dalam _load_current_location -> _spawn_initial_monsters
 
 
 func _start_combat(monster_id: String):
