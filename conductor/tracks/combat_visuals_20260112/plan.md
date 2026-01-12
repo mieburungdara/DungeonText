@@ -12,10 +12,8 @@ Tujuan: Memastikan perhitungan kerusakan fisik/sihir akurat dan HP unit berkuran
 ## Phase 2: Sistem Prioritas Skill Otomatis
 Tujuan: Mengatur AI agar menggunakan skill berdasarkan urutan letak di daftar skill karakter.
 
-- [ ] Task: Implementasi logika pemilihan skill di `CombatEntity.decide_next_action()`.
-  - [ ] Sub-task: Tulis unit test untuk memverifikasi skill di Slot 1 dieksekusi sebelum Slot 2 jika keduanya siap.
-  - [ ] Sub-task: Implementasi iterasi daftar skill dan pengecekan cooldown.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Sistem Prioritas Skill Otomatis' (Protocol in workflow.md)
+- [x] Task: Implementasi logika pemilihan skill di `CombatEntity.decide_next_action()`. [63394dd]
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Sistem Prioritas Skill Otomatis' (Protocol in workflow.md) [63394dd]
 
 ## Phase 3: Visualisasi Umpan Balik (Pop-ups & Particles)
 Tujuan: Memberikan umpan balik visual yang responsif saat terjadi aksi di grid.
