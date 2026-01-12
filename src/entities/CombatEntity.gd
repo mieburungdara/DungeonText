@@ -40,6 +40,14 @@ var entity_name: String = ""
 @onready var visual_sprite: Sprite2D = $VisualSprite
 @onready var health_bar_fill: ColorRect = $HealthBar/Fill
 
+# --- DEBUG TOOLS ---
+@export var debug_trigger_damage: bool = false:
+	set(value):
+		if value == true:
+			take_damage(20)
+			debug_trigger_damage = false # Reset otomatis ke false
+# --------------------
+
 # Referensi Internal
 var _combat_manager = null 
 
@@ -101,14 +109,9 @@ func recalculate_derived_stats():
 	emit_signal("hp_changed", current_hp, max_hp)
 
 func calculate_damage(target: CombatEntity, multiplier: float, element: String) -> float:
-	# Kekuatan dasar ditentukan oleh stat yang sesuai dengan elemen
 	var base_power = strength if element == "Physical" else intelligence
 	var raw_damage = float(base_power) * multiplier
-	
-	# Pengurangan oleh resistance target
 	var damage = raw_damage - float(target.resistance)
-	
-	# Damage minimal selalu 1
 	return max(1.0, damage)
 
 func take_damage(amount: float):
@@ -127,13 +130,11 @@ func take_damage(amount: float):
 func _on_hp_changed(new_hp, m_hp):
 	if health_bar_fill:
 		var ratio = clamp(new_hp / m_hp, 0.0, 1.0)
-		# Update lebar bar (parent HealthBar berukuran 32px)
 		health_bar_fill.size.x = ratio * 32.0
-		# Ubah warna jika HP rendah
 		if ratio < 0.3:
-			health_bar_fill.color = Color(0.8, 0.2, 0.2) # Merah
+			health_bar_fill.color = Color(0.8, 0.2, 0.2)
 		else:
-			health_bar_fill.color = Color(0.2, 0.8, 0.2) # Hijau
+			health_bar_fill.color = Color(0.2, 0.8, 0.2)
 
 func _process(delta):
 	if current_hp > 0:
@@ -158,21 +159,25 @@ func get_cooldown_reduction_multiplier() -> float:
 	return clamp(1.0 - reduction, 0.5, 1.0)
 
 func decide_next_action():
-	if primary_role == "Porter":
-		if not check_and_perform_support():
-			move_away_from_enemies()
-		return
-
+	# 1. Cek Kondisi Khusus (Trait Coward)
 	if has_trait("Coward") and (current_hp / max_hp) < 0.3:
 		move_away_from_enemies()
 		return
 		
+	# 2. SISTEM PRIORITAS SKILL OTOMATIS
+	# Iterasi daftar skill berdasarkan urutan letaknya (Slot 1 adalah prioritas tertinggi)
+	for skill_id in active_skills:
+		if skill_cooldowns.get(skill_id, 0.0) <= 0:
+			# Skill siap digunakan. Gunakan dan hentikan keputusan ronde ini.
+			try_use_skill(skill_id)
+			return # Hentikan proses setelah satu skill dieksekusi
+			
+	# 3. Logika Pergerakan Default (Jika tidak ada skill yang siap)
 	match primary_role:
+		"Porter":
+			move_away_from_enemies()
 		"Assassin":
-			if is_stealth_ready():
-				try_use_skill("skill_stealth")
-			else:
-				approach_nearest_enemy(is_stealth_active())
+			approach_nearest_enemy(is_stealth_active())
 		_:
 			approach_nearest_enemy()
 
@@ -239,7 +244,6 @@ func find_nearest_enemy(prefer_farthest: bool = false) -> CombatEntity:
 	var extreme_dist = -1 if prefer_farthest else 99999
 	
 	for e in enemies:
-		# KRUSIAL: Abaikan unit yang sedang Stealth atau sudah mati
 		if e.current_hp <= 0 or e.is_stealth_active(): 
 			continue
 			
@@ -288,19 +292,17 @@ func visualize_jump_movement(from: Vector2i, to: Vector2i):
 
 func try_use_skill(skill_id: String):
 	var base_cd = 5.0
-	var stealth_grids = 5
 	
 	if Engine.has_singleton("DataLoader"):
 		var skill_data = DataLoader.load_skill_data(skill_id)
 		if not skill_data.is_empty():
 			base_cd = skill_data.get("cooldown_duration", 5.0)
-			stealth_grids = skill_data.get("stealth_duration_grids", 5)
 		
 	if skill_cooldowns.get(skill_id, 0.0) <= 0:
 		skill_cooldowns[skill_id] = base_cd * get_cooldown_reduction_multiplier()
 		
 		if skill_id == "skill_stealth":
-			stealth_remaining_grids = stealth_grids
+			stealth_remaining_grids = 5 # Default
 			apply_stealth_visual()
 			
 		emit_signal("action_performed", "Used " + skill_id)
