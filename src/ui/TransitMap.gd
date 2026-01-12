@@ -219,34 +219,35 @@ func _populate_monster_list():
 	for child in monster_list_container.get_children():
 		child.queue_free()
 
-	var spawn_data = current_location_data.get("spawn_data", {})
-	var monsters = spawn_data.get("monster_pool", [])
-
-	if monsters.is_empty():
+	if active_monsters.is_empty():
 		var label = Label.new()
-		label.text = "Tidak ada monster di wilayah ini."
+		label.text = "Tidak ada monster yang terlihat saat ini."
 		monster_list_container.add_child(label)
 		return
 
-	for m_id in monsters:
-		var m_data = DataLoader.load_monster_data("goblin", m_id)
-		if not m_data.is_empty():
-			var btn = Button.new()
-			btn.text = "Buru %s" % m_data.get("name")
-			btn.pressed.connect(_on_hunt_monster_pressed.bind(m_id))
-			monster_list_container.add_child(btn)
+	for monster in active_monsters:
+		if not is_instance_valid(monster):
+			continue
+
+		var btn = Button.new()
+		btn.text = "Buru %s" % monster.entity_name
+		btn.pressed.connect(_on_hunt_monster_pressed.bind(monster))
+		monster_list_container.add_child(btn)
 
 
-func _on_hunt_monster_pressed(monster_id: String):
+func _on_hunt_monster_pressed(monster: CombatEntity):
 	grind_panel.visible = false
-	print("[TransitMap] Hunting monster: " + monster_id)
+	if not is_instance_valid(monster):
+		return
 
-	var random_target = Vector2(randf_range(100, 1000), randf_range(100, 500))
+	print("[TransitMap] Hunting specific monster: " + monster.entity_name)
 
-	# Implementasi visual target monster (Placeholder)
-	# ...
-
-	move_to_target(random_target, func(): _start_combat(monster_id))
+	# Berjalan menuju posisi monster tersebut
+	move_to_target(
+		monster.position,
+		func():
+			_start_combat(monster.entity_id)
+	)
 
 
 func move_to_target(target_pos: Vector2, on_complete: Callable):
