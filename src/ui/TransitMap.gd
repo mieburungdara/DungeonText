@@ -59,9 +59,8 @@ func _on_monster_contact(monster):
 	if active_tween:
 		active_tween.kill()
 
-	# Picu combat dengan monster tersebut
-	# (monster.id harus disimpan saat spawn)
-	_start_combat(monster.get("monster_id", "unknown"))
+	# Picu combat dengan monster tersebut menggunakan entity_id
+	_start_combat(monster.entity_id)
 
 
 func _setup_player_visual():
@@ -243,11 +242,7 @@ func _on_hunt_monster_pressed(monster: CombatEntity):
 	print("[TransitMap] Hunting specific monster: " + monster.entity_name)
 
 	# Berjalan menuju posisi monster tersebut
-	move_to_target(
-		monster.position,
-		func():
-			_start_combat(monster.entity_id)
-	)
+	move_to_target(monster.position, func(): _start_combat(monster.entity_id))
 
 
 func move_to_target(target_pos: Vector2, on_complete: Callable):
@@ -304,8 +299,11 @@ func _initiate_transition(next_location_id: String, direction: String):
 
 func _start_combat(monster_id: String):
 	print("[TransitMap] CONTACT! Starting Combat Scene...")
-	# Ganti scene ke CombatGrid.tscn dan kirim data monster
-	get_tree().change_scene_to_file("res://src/scenes/CombatGrid.tscn")
+	# Simpan ID monster pemicu ke WorldManager
+	WorldManager.active_encounter_id = monster_id
+
+	# Transisi ke Loading Screen terlebih dahulu
+	get_tree().change_scene_to_file("res://src/scenes/LoadingScreen.tscn")
 
 
 func _on_open_world_map_button_pressed():

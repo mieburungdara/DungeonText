@@ -2,7 +2,7 @@
 
 ## Phase 1: Manajemen State Encounter dan Loading Screen
 
-### Tugas: Penambahan variabel `active_encounter_id` pada `WorldManager.gd`
-- **Waktu:** 2026-01-12 13:20
-- **Aksi:** Menambahkan variabel `active_encounter_id` ke `src/core/WorldManager.gd`.
-- **Hasil:** Variabel berhasil ditambahkan dan diverifikasi melalui unit test `tests/unit/test_world_manager.gd` serta pemeriksaan sintaks penuh.
+### Tugas: Modifikasi `TransitMap.gd` untuk menyetel data encounter dan memicu transisi ke Loading Screen
+- **Waktu:** 2026-01-12 13:25
+- **Aksi:** Memperbarui fungsi `_start_combat` di `src/ui/TransitMap.gd` agar menyimpan `active_encounter_id` ke `WorldManager` dan melakukan transisi scene ke `LoadingScreen.tscn`.
+- **Hasil:** Logika transisi berhasil diperbarui dan diverifikasi melalui pemeriksaan sintaks penuh.
