@@ -44,7 +44,13 @@ var spawn_origin: Vector2 = Vector2.ZERO
 var territory_radius: float = 150.0  # Batas maksimal bergerak dari spawn_origin
 var is_returning: bool = false  # Flag saat sedang berjalan kembali ke asal
 var is_chasing: bool = false  # Flag saat sedang mengejar pemain
+var is_in_map_mode: bool = false  # Flag untuk membedakan mode map dan combat
 # --------------------------------
+
+# Timer Internal untuk Map AI
+var _wandering_timer: float = 0.0
+var _next_wander_time: float = 0.0
+
 
 # Node Visual
 @onready var visual_sprite: Sprite2D = $VisualSprite
@@ -68,7 +74,9 @@ signal died(entity_id)
 
 
 func _ready():
-    hp_changed.connect(_on_hp_changed)
+	# Randomize next wander time awal
+	_next_wander_time = randf_range(2.0, 5.0)
+	hp_changed.connect(_on_hp_changed)
     _setup_visuals()
     print("[%s] Entity Ready. Role: %s" % [name, primary_role])
 
@@ -211,9 +219,44 @@ func _on_hp_changed(new_hp, m_hp):
 
 
 func _process(delta):
-    if current_hp > 0:
-        process_action_timing(delta)
-        process_cooldowns(delta)
+	if current_hp > 0:
+		if is_in_map_mode:
+			_process_map_ai(delta)
+		else:
+			process_action_timing(delta)
+			process_cooldowns(delta)
+
+
+func _process_map_ai(delta: float):
+	if is_returning or is_chasing:
+		# Logika kembali atau mengejar diurus di Task 5
+		return
+
+	# Logika Wandering (Patroli Lokal)
+	_wandering_timer += delta
+	if _wandering_timer >= _next_wander_time:
+		_wandering_timer = 0.0
+		_next_wander_time = randf_range(3.0, 7.0)  # Jeda istirahat acak
+		ai_wandering()
+
+
+func ai_wandering():
+	# Pastikan monster memiliki titik asal
+	if spawn_origin == Vector2.ZERO:
+		spawn_origin = position
+
+	# Pilih titik target acak di dalam jangkauan territory_radius
+	var angle = randf() * PI * 2.0
+	var dist = randf() * territory_radius
+	var target_pos = spawn_origin + Vector2(cos(angle), sin(angle)) * dist
+
+	# Gerakkan sprite secara halus menggunakan Tween (kecepatan lambat 50 px/s)
+	var tween = create_tween()
+	var travel_dist = position.distance_to(target_pos)
+	var duration = travel_dist / 50.0
+
+	tween.tween_property(self, "position", target_pos, duration).set_trans(Tween.TRANS_SINE)
+	print("[%s] Wandering to %s" % [entity_name, str(target_pos)])
 
 
 func process_action_timing(delta: float):
