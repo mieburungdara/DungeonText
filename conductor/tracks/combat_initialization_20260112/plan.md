@@ -1,13 +1,12 @@
 # Track Plan: Implementasi Inisialisasi, Spawning, dan Loading Screen Combat
 
-## Phase 1: Manajemen State Encounter dan Loading Screen
+## Phase 1: Manajemen State Encounter dan Loading Screen [checkpoint: 195f6f8]
 Tujuan: Menyiapkan alur transfer data dan scene perantara.
 
 - [x] Task: Penambahan variabel `active_encounter_id` pada `WorldManager.gd`. [ba88d2d]
 - [x] Task: Modifikasi `TransitMap.gd` untuk menyetel data encounter dan memicu transisi ke Loading Screen. [69a0046]
 - [x] Task: Pembuatan scene `LoadingScreen.tscn` dan skrip `LoadingScreen.gd`. [32bbc01]
-  - [ ] Sub-task: Visualisasi statis gaya perkamen dengan label "Mempersiapkan Pertempuran...".
-- [~] Task: Conductor - User Manual Verification 'Phase 1: Manajemen State Encounter dan Loading Screen' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Manajemen State Encounter dan Loading Screen' (Protocol in workflow.md) [195f6f8]
 
 ## Phase 2: Logika Scaling dan Spawning Otomatis
 Tujuan: Mengimplementasikan kalkulasi jumlah pasukan dan penempatan grid.
