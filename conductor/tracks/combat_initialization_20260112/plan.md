@@ -4,7 +4,7 @@
 Tujuan: Menyiapkan alur transfer data dan scene perantara.
 
 - [x] Task: Penambahan variabel `active_encounter_id` pada `WorldManager.gd`. [ba88d2d]
-- [ ] Task: Modifikasi `TransitMap.gd` untuk menyetel data encounter dan memicu transisi ke Loading Screen.
+- [x] Task: Modifikasi `TransitMap.gd` untuk menyetel data encounter dan memicu transisi ke Loading Screen. [69a0046]
 - [ ] Task: Pembuatan scene `LoadingScreen.tscn` dan skrip `LoadingScreen.gd`.
   - [ ] Sub-task: Visualisasi statis gaya perkamen dengan label "Mempersiapkan Pertempuran...".
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Manajemen State Encounter dan Loading Screen' (Protocol in workflow.md)
