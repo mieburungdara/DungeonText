@@ -1,8 +1,8 @@
-# Aktivitas Eksekusi - Track: combat_visuals_20260112
+# Aktivitas Eksekusi - Track: combat_initialization_20260112
 
-## 2026-01-12 09:30
-- Dimulai implementasi Track: Implementasi Mekanik Eksekusi Skill dan Visualisasi Damage di Grid Combat.
-- Tugas 1: Implementasi fungsi `calculate_damage` dan `take_damage` di `CombatEntity`.
-- Dibuat file tes `tests/unit/test_combat_logic.gd`.
-- Diperbarui `src/entities/CombatEntity.gd` dengan fungsi `calculate_damage` dan perbaikan `take_damage`.
-- Ditambahkan tes untuk sinyal `hp_changed` dan `died`.
+## Phase 1: Manajemen State Encounter dan Loading Screen
+
+### Tugas: Penambahan variabel `active_encounter_id` pada `WorldManager.gd`
+- **Waktu:** 2026-01-12 13:20
+- **Aksi:** Menambahkan variabel `active_encounter_id` ke `src/core/WorldManager.gd`.
+- **Hasil:** Variabel berhasil ditambahkan dan diverifikasi melalui unit test `tests/unit/test_world_manager.gd` serta pemeriksaan sintaks penuh.
