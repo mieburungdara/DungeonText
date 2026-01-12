@@ -1,0 +1,24 @@
+{
+  "id": "loc_ruins_of_old_keep",
+  "name": "Ruins of Old Keep",
+  "type": "Ruins",
+  "parent_kingdom_id": "kingdom_aethelgard",
+  "features": {
+    "has_monster_spawn": true,
+    "has_dungeon_entrance": true
+  },
+  "connected_locations": {
+    "south": "loc_forest_whispers"
+  },
+  "spawn_data": {
+    "monster_pool": ["monster_goblin_warrior", "monster_goblin_thief"],
+    "boss_spawn": "boss_goblin_king",
+    "spawn_points": [
+      {"x": 180, "y": 200}, {"x": 280, "y": 150}, {"x": 380, "y": 250}, {"x": 480, "y": 100},
+      {"x": 580, "y": 300}, {"x": 680, "y": 120}, {"x": 780, "y": 280}, {"x": 880, "y": 140},
+      {"x": 980, "y": 260}, {"x": 1080, "y": 180}, {"x": 220, "y": 400}, {"x": 320, "y": 450},
+      {"x": 420, "y": 380}, {"x": 520, "y": 500}, {"x": 620, "y": 420}, {"x": 720, "y": 520},
+      {"x": 820, "y": 360}, {"x": 920, "y": 480}, {"x": 1020, "y": 400}, {"x": 1120, "y": 550}
+    ]
+  }
+}
