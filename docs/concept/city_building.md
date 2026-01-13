@@ -1,0 +1,29 @@
+# Sistem Pembangunan Kota (Player City): DungeonText
+
+## 1. Land Acquisition dan Pembersihan Lahan
+Pemain diberikan kemampuan untuk membangun dan memiliki kota mereka sendiri di tengah dunia DungeonText. Proses ini dimulai dengan menemukan lokasi yang potensial, seperti sebuah reruntuhan desa tua atau sebuah lahan kosong yang tersedia di dunia terbuka. Sebelum proses konstruksi dapat dilakukan, pemain memiliki kewajiban untuk membersihkan area tersebut dari segala ancaman monster yang ada, yang biasanya berpuncak pada pertempuran besar melawan seorang Boss yang menjaga wilayah tersebut. Setelah Boss berhasil dikalahkan, lahan tersebut akan menjadi aman dan sistem pembangunan dapat diakses oleh pemain.
+
+## 2. Struktur Kota dan Pembangunan Berbasis Grid 50x50
+Lahan yang telah didapatkan memiliki luas area sebesar **50x50 Grid**, yang memberikan total 2500 kotak untuk dieksplorasi dan dibangun oleh pemain. Dalam mode pembangunan (Build Mode), sistem akan memunculkan sebuah **Grid Transparan** di atas permukaan tanah untuk memudahkan pemain dalam menempatkan setiap struktur bangunan secara akurat. Saat pemain memilih sebuah bangunan untuk ditaruh, akan muncul umpan balik visual berupa bayangan semi-transparan atau **Ghost Image** dari bangunan tersebut. Bayangan ini akan berubah warna menjadi **Hijau** jika posisi penempatan dianggap valid dan lahan tersedia, serta akan berubah menjadi warna **Merah** apabila lokasi tersebut terhalang oleh objek lain atau ruangnya tidak mencukupi untuk ukuran bangunan tersebut.
+
+## 3. Sistem Townhall dan Batasan Kapasitas Bangunan
+Pusat dari seluruh administrasi dan kemajuan kota terletak pada gedung **Townhall**. Bangunan Townhall memiliki ukuran yang masif, yaitu menempati area sebesar **6x6 Grid**. Pemain harus melakukan **Upgrade Townhall** untuk meningkatkan kapasitas jumlah bangunan yang dapat didirikan di kotanya. Batasan kapasitas bangunan tersebut diatur secara bertahap sebagai berikut:
+*   **Townhall Level 1:** Pemain hanya diperbolehkan membangun maksimal **1 bangunan**.
+*   **Townhall Level 2:** Kapasitas meningkat sehingga pemain dapat membangun maksimal **3 bangunan**.
+*   **Townhall Level 3:** Kapasitas meningkat sehingga pemain dapat membangun maksimal **5 bangunan**.
+*   **Townhall Level 4:** Kapasitas meningkat sehingga pemain dapat membangun maksimal **7 bangunan**.
+*   **Townhall Level 5:** Kapasitas maksimal terbuka sehingga pemain dapat membangun hingga **10 bangunan**.
+
+Saat Townhall mengalami kenaikan level, antarmuka UI akan memunculkan berbagai pilihan jenis bangunan baru yang kini tersedia untuk dibangun. Selain itu, pemain juga dapat melakukan upgrade pada setiap bangunan yang sudah berdiri dengan cara menekan bangunan tersebut untuk mengakses menu peningkatannya.
+
+## 4. Syarat Peningkatan Townhall dan Identitas Moral Kota
+Untuk meningkatkan level Townhall ke tingkat yang lebih tinggi, pemain harus memenuhi empat kriteria syarat utama secara bersamaan. Syarat pertama adalah ketersediaan sumber daya (**Resource**) yang mencukupi, mencakup jumlah Kayu, Batu, dan Gold yang dibutuhkan. Syarat kedua adalah ketersediaan **Populasi minimal** atau jumlah karakter tertentu yang sudah bergabung dalam tim pemain. Syarat ketiga adalah pemain harus berhasil **mengalahkan Boss tertentu** di dungeon terdekat untuk memastikan area tersebut telah benar-benar aman bagi ekspansi kota. Syarat keempat berkaitan dengan **Moral Stat** pemain. Status moral ini akan sangat menentukan identitas kota saat proses upgrade dilakukan; apabila Moral Stat pemain berada di angka minus atau negatif, maka pemain akan diberikan pilihan untuk membangun kotanya dengan identitas sebagai **Kota Penjahat (Villain City)**.
+
+## 5. Fasilitas Kota dan Manajemen Bangunan
+Setiap bangunan fasilitas standar di dalam kota, seperti Pertanian (Farm), Player Shop, atau Gudang (Warehouse), memiliki ukuran skala sebesar **3x3 Grid**. Bangunan-bangunan ini dapat ditaruh secara bebas di titik mana pun di dalam grid 50x50 selama slot yang tersedia dari Townhall masih mencukupi. Pemain dapat menugaskan 20 karakter party mereka untuk mengisi berbagai peran di kota, seperti menjadi Petani di area Farm untuk menghasilkan bahan ramuan, menjadi Penjaga Toko di Player Shop untuk menghasilkan Gold pasif dari NPC yang lewat, atau menjadi Penjaga Kota. Apabila sumber daya telah mencukupi, setiap bangunan akan dibangun secara **Instan** segera setelah pemain menaruhnya di grid.
+
+## 6. Mode Hapus Bangunan dan Konsekuensi Penghapusan
+Pemain memiliki akses ke **Mode Hapus** yang dapat digunakan untuk meruntuhkan bangunan yang sudah berdiri. Namun, tindakan ini membawa konsekuensi yang sangat berat; saat sebuah bangunan dihapus, seluruh isi di dalam bangunan tersebut akan **Otomatis Hilang** seketika. Sebagai contoh yang sangat krusial, apabila pemain menghapus bangunan Gudang (Warehouse), maka seluruh item dan sumber daya yang sedang tersimpan di dalam gudang tersebut akan langsung lenyap dan hilang secara permanen tanpa bisa dikembalikan lagi.
+
+## 7. Sistem Gudang (Warehouse) dan Pertahanan Kota
+Gudang penyimpanan di kota (Warehouse) memiliki kapasitas penyimpanan awal sebanyak **50 slot**. Kapasitas ini akan terus bertambah sebanyak **10 slot setiap kali level gudang dinaikkan**. Untuk melindungi seluruh aset berharga di kota, pemain dapat membangun Tower Pertahanan yang memiliki radius serangan otomatis sejauh 5 grid. Saat terjadi event serangan monster (Base Defense), monster akan menyerang dalam bentuk gelombang (waves) dan mencoba menghancurkan bangunan. Tower akan menembak otomatis ke arah monster yang masuk ke radius jangkauannya, dan pemain harus berupaya melindungi bangunan agar poin kesehatannya (HP) tidak mencapai angka 0.

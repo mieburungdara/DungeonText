@@ -1,0 +1,32 @@
+{
+  "id": "main_quest_001",
+  "title": "The Awakening Shadow",
+  "description": "Selidiki munculnya energi kegelapan yang mulai menyebar dari reruntuhan kuno di perbatasan.",
+  "type": "Main",
+  "ranking_required": "E",
+  "min_moral_required": null,
+  "sub_quests": [
+    {
+      "step": 1,
+      "objective": "Bicaralah dengan Penjaga Gerbang di Kota Aethelgard.",
+      "is_completed": false
+    },
+    {
+      "step": 2,
+      "objective": "Kumpulkan 10 bijih besi (Iron Ore) melalui pekerjaan Mining untuk memperkuat peralatan tim.",
+      "is_completed": false
+    },
+    {
+      "step": 3,
+      "objective": "Basmi 5 Slime yang menghalangi jalur di Forest of Whispers.",
+      "is_completed": false
+    }
+  ],
+  "rewards": {
+    "gold": 1000,
+    "gems": 5,
+    "exp_party": 500,
+    "items": ["item_hp_potion_001"]
+  },
+  "moral_impact": 5
+}

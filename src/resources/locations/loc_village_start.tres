@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/scripts/resources/LocationData.gd" id="1_location_data"]
+
+[resource]
+script = ExtResource("1_location_data")
+id = "loc_village_start"
+display_name = "Quietwood Village"
+type = "Village"
+description = "Desa kecil yang damai, menjadi titik awal perjalanan setiap petualang Novice."
+parent_kingdom_id = "kingdom_aethelgard"
+has_tavern = true
+has_guild = false
+has_shop = true
+has_teleport = false
+teleport_cost = 0
+connected_north = "loc_forest_whispers_east"
+connected_south = "loc_city_aethelgard"
+connected_east = ""
+connected_west = ""
+monster_pool = Array[Resource]([])
+rare_monster_pool = Array[Resource]([])
+plant_pool = Array[Resource]([])
+spawn_points = Array[Vector2]([])

@@ -1,0 +1,11 @@
+{
+  "id": "item_pickaxe_001",
+  "name": "Sturdy Pickaxe",
+  "description": "Beliung kokoh yang digunakan untuk menambang batu dan bijih besi di dalam map.",
+  "type": "Tool",
+  "job_type": "Mining",
+  "rarity": "Common",
+  "speed_multiplier": 1.0,
+  "price_gold": 300,
+  "icon_id": "icon_pickaxe_basic"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "item_sword_001",
+  "name": "Recruit's Iron Sword",
+  "description": "Pedang besi standar yang biasa digunakan oleh para petarung pemula.",
+  "type": "Weapon",
+  "rarity": "Common",
+  "stars": 1,
+  "stats_bonus": {
+    "strength": 5,
+    "dexterity": 2
+  },
+  "innate_skill_id": "skill_slash",
+  "price_gold": 500,
+  "icon_id": "icon_sword_iron"
+}

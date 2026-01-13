@@ -1,0 +1,26 @@
+{
+  "id": "monster_wild_wolf",
+  "name": "Wild Wolf",
+  "type": "Beast",
+  "rarity": "Common",
+  "stats": {
+    "strength": 8,
+    "intelligence": 4,
+    "agility": 15,
+    "vitality": 15,
+    "resistance": 5,
+    "dexterity": 12
+  },
+  "detection_range_grids": 5,
+  "attack_range_grids": 1,
+  "behavior_personality": "Aggressive",
+  "skills": ["skill_slash"],
+  "time_influence": {
+    "day": { "stat_modifier": 1.0 },
+    "night": { "stat_modifier": 1.5, "detection_modifier": 1.2 }
+  },
+  "drop_table": [
+    { "item_id": "item_gold_coins", "chance": 0.5, "amount": 20 }
+  ],
+  "icon_id": "icon_beast_wolf"
+}

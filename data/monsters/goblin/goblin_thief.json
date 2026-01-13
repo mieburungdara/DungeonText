@@ -1,0 +1,27 @@
+{
+  "id": "monster_goblin_thief",
+  "name": "Goblin Thief",
+  "type": "Goblin",
+  "rarity": "Common",
+  "stats": {
+    "strength": 6,
+    "intelligence": 8,
+    "agility": 15,
+    "vitality": 8,
+    "resistance": 4,
+    "dexterity": 12
+  },
+  "detection_range_grids": 4,
+  "attack_range_grids": 1,
+  "behavior_personality": "Evasive",
+  "skills": ["skill_stealth", "skill_quick_step"],
+  "time_influence": {
+    "day": { "stat_modifier": 1.0 },
+    "night": { "stat_modifier": 1.2, "detection_modifier": 0.7 }
+  },
+  "drop_table": [
+    { "item_id": "item_stolen_gold", "chance": 0.8, "amount": 150 },
+    { "item_id": "item_dagger_iron", "chance": 0.05, "amount": 1 }
+  ],
+  "icon_id": "icon_goblin_thief"
+}

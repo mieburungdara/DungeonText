@@ -1,0 +1,15 @@
+{
+  "id": "loc_village_oakheart",
+  "name": "Oakheart Village",
+  "type": "Village",
+  "parent_kingdom_id": "kingdom_aethelgard",
+  "features": {
+    "has_tavern": false,
+    "has_guild": false,
+    "has_shop": true,
+    "has_teleport": false
+  },
+  "connected_locations": {
+    "west": "loc_city_aethelgard_prime"
+  }
+}

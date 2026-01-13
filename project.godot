@@ -1,0 +1,29 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="DungeonText"
+config/features=PackedStringArray("4.5", "Forward Plus")
+
+[autoload]
+
+GlobalSignals="*res://src/core/GlobalSignals.gd"
+SaveManager="*res://src/core/SaveManager.gd"
+DataLoader="*res://src/core/DataLoader.gd"
+AssetManager="*res://src/core/AssetManager.gd"
+PlayerManager="*res://src/core/PlayerManager.gd"
+PartyManager="*res://src/core/PartyManager.gd"
+WorldManager="*res://src/core/WorldManager.gd"
+CityManager="*res://src/core/CityManager.gd"
+
+[run]
+
+main_scene="res://src/scenes/MainMenu.tscn"

@@ -1,0 +1,17 @@
+{
+  "id": "loc_village_start",
+  "name": "Quietwood Village",
+  "type": "Village",
+  "description": "Desa kecil yang damai, menjadi titik awal perjalanan setiap petualang Novice.",
+  "parent_kingdom_id": "kingdom_aethelgard",
+  "features": {
+    "has_tavern": true,
+    "has_shop": true,
+    "has_guild": false,
+    "has_teleport": false
+  },
+  "connected_locations": {
+    "north": "loc_forest_whispers_east",
+    "south": "loc_city_aethelgard_prime"
+  }
+}

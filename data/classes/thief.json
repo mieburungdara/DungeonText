@@ -1,0 +1,25 @@
+{
+  "id": "class_thief",
+  "name": "Thief",
+  "description": "Spesialis kecepatan dan serangan mendadak yang lincah di medan tempur.",
+  "base_stats": {
+    "strength": 8,
+    "intelligence": 8,
+    "agility": 20,
+    "vitality": 10,
+    "resistance": 8,
+    "dexterity": 20
+  },
+  "stat_gain_per_level": {
+    "strength": 1.2,
+    "intelligence": 1.2,
+    "agility": 3.5,
+    "vitality": 1.5,
+    "resistance": 1.0,
+    "dexterity": 3.0
+  },
+  "base_inventory_capacity": 3,
+  "innate_skills": ["skill_quick_step"],
+  "allow_combat": true,
+  "promotion_paths": ["class_assassin", "class_rogue"]
+}

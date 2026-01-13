@@ -1,0 +1,70 @@
+{
+  "id": "building_townhall",
+  "name": "Townhall",
+  "description": "Pusat administrasi dan kemajuan kota. Upgrade Townhall untuk memperluas kapasitas pembangunan wilayah.",
+  "grid_size": {
+    "width": 6,
+    "height": 6
+  },
+  "levels": [
+    {
+      "level": 1,
+      "max_buildings_allowed": 1,
+      "upgrade_requirements": {
+        "gold": 0,
+        "wood": 0,
+        "stone": 0,
+        "min_population": 1,
+        "required_boss_id": null
+      }
+    },
+    {
+      "level": 2,
+      "max_buildings_allowed": 3,
+      "upgrade_requirements": {
+        "gold": 1000,
+        "wood": 500,
+        "stone": 200,
+        "min_population": 5,
+        "required_boss_id": "boss_slime_king"
+      }
+    },
+    {
+      "level": 3,
+      "max_buildings_allowed": 5,
+      "upgrade_requirements": {
+        "gold": 5000,
+        "wood": 1500,
+        "stone": 800,
+        "min_population": 10,
+        "required_boss_id": "boss_forest_guardian"
+      }
+    },
+    {
+      "level": 4,
+      "max_buildings_allowed": 7,
+      "upgrade_requirements": {
+        "gold": 15000,
+        "wood": 4000,
+        "stone": 2500,
+        "min_population": 15,
+        "required_boss_id": "boss_ancient_lich"
+      }
+    },
+    {
+      "level": 5,
+      "max_buildings_allowed": 10,
+      "upgrade_requirements": {
+        "gold": 50000,
+        "wood": 10000,
+        "stone": 7000,
+        "min_population": 20,
+        "required_boss_id": "boss_dark_overlord"
+      }
+    }
+  ],
+  "moral_influence": {
+    "positive_path": "Glorious Citadel",
+    "negative_path": "Villain City"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "item_hp_potion_001",
+  "name": "Health Potion",
+  "description": "Ramuan merah yang mampu memulihkan kesehatan karakter secara instan.",
+  "type": "Consumable",
+  "rarity": "Common",
+  "recovery_amount": 50,
+  "recovery_type": "Health",
+  "price_gold": 100,
+  "icon_id": "icon_potion_red"
+}

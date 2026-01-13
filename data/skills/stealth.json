@@ -1,0 +1,14 @@
+{
+  "id": "skill_stealth",
+  "name": "Stealth",
+  "description": "Menghilang dari pandangan musuh selama pergerakan tertentu di grid.",
+  "type": "Active",
+  "target_type": "Self",
+  "aoe_shape": "None",
+  "aoe_size": 1,
+  "cooldown_duration": 15.0,
+  "stealth_duration_grids": 5,
+  "stat_scaling": "agility",
+  "element": "Dark",
+  "animation_trigger": "stealth_anim"
+}

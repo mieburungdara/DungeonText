@@ -1,0 +1,21 @@
+{
+  "id": "loc_forest_whispers_east",
+  "name": "Hutan Bisikan (Timur)",
+  "type": "Transit_Forest",
+  "description": "Bagian timur dari Hutan Bisikan yang lebat. Suara angin di sini terdengar seperti bisikan kuno.",
+  "parent_region": "Kingdom of Aethelgard",
+  "spawn_data": {
+    "monster_pool": ["monster_slime", "monster_wild_wolf"],
+    "rare_monster_pool": ["monster_ent_guardian"],
+    "plant_pool": ["item_herb_basic", "item_blue_flower"],
+    "spawn_points": [
+      {"x": 200, "y": 200}, {"x": 400, "y": 150}, {"x": 600, "y": 250}, {"x": 800, "y": 100},
+      {"x": 1000, "y": 300}, {"x": 300, "y": 450}, {"x": 500, "y": 500}, {"x": 700, "y": 400},
+      {"x": 900, "y": 550}, {"x": 150, "y": 400}, {"x": 850, "y": 200}, {"x": 450, "y": 350}
+    ]
+  },
+  "connected_locations": {
+    "west": "loc_village_start",
+    "north": "loc_ruins_of_old_keep"
+  }
+}

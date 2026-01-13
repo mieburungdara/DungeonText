@@ -1,0 +1,76 @@
+{
+  "characters": [
+    {
+      "id": "char_001",
+      "name": "Kaelen the Bold",
+      "class_id": "class_novice",
+      "rarity": "Common",
+      "level": 5,
+      "allocated_stats": {
+        "strength": 2,
+        "intelligence": 0,
+        "agility": 0,
+        "vitality": 5,
+        "resistance": 0,
+        "dexterity": 0
+      },
+      "unallocated_points": 3,
+      "traits": {
+        "permanent": {
+          "positive": ["Brave"],
+          "negative": ["Short-tempered"]
+        },
+        "dynamic": {
+          "trauma": [],
+          "glory": []
+        }
+      },
+      "behavior_personality": "Aggressive",
+      "preparation_settings": {
+        "min_health_potions": 2,
+        "min_mana_potions": 0
+      },
+      "equipment": {
+        "weapon_id": "item_sword_001",
+        "armor_id": "item_armor_001"
+      },
+      "learned_skills": ["skill_slash", "skill_block"]
+    },
+    {
+      "id": "char_003",
+      "name": "Barnaby the Stout",
+      "class_id": "class_porter",
+      "rarity": "Rare",
+      "level": 8,
+      "allocated_stats": {
+        "strength": 0,
+        "intelligence": 2,
+        "agility": 5,
+        "vitality": 10,
+        "resistance": 5,
+        "dexterity": 5
+      },
+      "unallocated_points": 2,
+      "traits": {
+        "permanent": {
+          "positive": ["Hardworker"],
+          "negative": ["Coward"]
+        },
+        "dynamic": {
+          "trauma": [],
+          "glory": []
+        }
+      },
+      "behavior_personality": "Evasive",
+      "preparation_settings": {
+        "min_health_potions": 5,
+        "min_mana_potions": 2
+      },
+      "equipment": {
+        "weapon_id": null,
+        "armor_id": "item_heavy_pack_001"
+      },
+      "learned_skills": []
+    }
+  ]
+}

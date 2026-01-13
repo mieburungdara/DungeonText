@@ -1,0 +1,27 @@
+{
+  "id": "boss_goblin_king",
+  "name": "Goblin King",
+  "type": "Goblin",
+  "rarity": "Boss",
+  "stats": {
+    "strength": 25,
+    "intelligence": 15,
+    "agility": 10,
+    "vitality": 100,
+    "resistance": 20,
+    "dexterity": 15
+  },
+  "detection_range_grids": 6,
+  "attack_range_grids": 1,
+  "behavior_personality": "Aggressive",
+  "skills": ["skill_heavy_slash", "skill_summon_minions", "skill_king_roar"],
+  "time_influence": {
+    "day": { "stat_modifier": 1.0 },
+    "night": { "stat_modifier": 1.0, "detection_modifier": 1.0 }
+  },
+  "drop_table": [
+    { "item_id": "item_royal_goblin_crown", "chance": 1.0, "amount": 1 },
+    { "item_id": "item_gem_fragment", "chance": 0.5, "amount": 2 }
+  ],
+  "icon_id": "icon_goblin_king"
+}

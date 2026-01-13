@@ -1,0 +1,13 @@
+{
+  "id": "skill_block",
+  "name": "Block",
+  "description": "Menahan serangan musuh untuk mengurangi damage yang diterima.",
+  "type": "Passive",
+  "target_type": "Self",
+  "aoe_shape": "None",
+  "aoe_size": 1,
+  "cooldown_duration": 5.0,
+  "stat_scaling": "vitality",
+  "element": "Physical",
+  "animation_trigger": "block_anim"
+}

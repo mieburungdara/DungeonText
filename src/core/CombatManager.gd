@@ -125,8 +125,13 @@ func request_movement(entity, target_pos: Vector2i) -> bool:
 func is_grid_occupied(pos: Vector2i) -> bool:
     return grid_occupancy.has(pos)
 
-func is_valid_grid(pos: Vector2i) -> bool:
-    return pos.x >= 0 and pos.x < grid_size.x and pos.y >= 0 and pos.y < grid_size.y
+func remove_entity_from_grid(entity):
+    var pos = entity.grid_position
+    if grid_occupancy.get(pos) == entity:
+        grid_occupancy.erase(pos)
+        print("CombatManager: Grid %s cleared from %s" % [str(pos), entity.entity_name])
+
+func is_valid_grid(pos: Vector2i) -> bool:    return pos.x >= 0 and pos.x < grid_size.x and pos.y >= 0 and pos.y < grid_size.y
 
 func _find_empty_near(start_pos: Vector2i) -> Vector2i:
     # Spiral search sederhana

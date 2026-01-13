@@ -1,0 +1,25 @@
+{
+  "id": "class_porter",
+  "name": "Porter",
+  "description": "Unit pendukung khusus yang bertugas membawa logistik party dalam jumlah besar.",
+  "base_stats": {
+    "strength": 5,
+    "intelligence": 10,
+    "agility": 15,
+    "vitality": 20,
+    "resistance": 15,
+    "dexterity": 15
+  },
+  "stat_gain_per_level": {
+    "strength": 0.8,
+    "intelligence": 1.5,
+    "agility": 2.5,
+    "vitality": 3.0,
+    "resistance": 2.0,
+    "dexterity": 2.0
+  },
+  "base_inventory_capacity": 10,
+  "innate_skills": ["skill_potion_throw"],
+  "allow_combat": false,
+  "promotion_paths": []
+}

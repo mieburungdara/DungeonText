@@ -1,0 +1,25 @@
+{
+  "id": "class_archer",
+  "name": "Archer",
+  "description": "Penembak jitu yang mengandalkan akurasi tinggi dan jarak serang yang luas.",
+  "base_stats": {
+    "strength": 10,
+    "intelligence": 8,
+    "agility": 15,
+    "vitality": 12,
+    "resistance": 8,
+    "dexterity": 25
+  },
+  "stat_gain_per_level": {
+    "strength": 1.5,
+    "intelligence": 1.0,
+    "agility": 2.0,
+    "vitality": 1.8,
+    "resistance": 1.2,
+    "dexterity": 4.0
+  },
+  "base_inventory_capacity": 3,
+  "innate_skills": ["skill_steady_shot"],
+  "allow_combat": true,
+  "promotion_paths": ["class_sniper", "class_ranger"]
+}

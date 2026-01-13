@@ -1,0 +1,18 @@
+{
+  "id": "building_warehouse",
+  "name": "Warehouse",
+  "description": "Gudang penyimpanan global untuk menampung sumber daya dan item yang tidak dapat dibawa oleh party.",
+  "grid_size": {
+    "width": 3,
+    "height": 3
+  },
+  "base_hp": 500,
+  "initial_capacity": 50,
+  "capacity_gain_per_level": 10,
+  "upgrade_requirements": {
+    "gold_base": 500,
+    "wood_base": 200,
+    "stone_base": 100
+  },
+  "risk_warning": "Menghapus bangunan ini akan mengakibatkan seluruh item di dalamnya hilang secara permanen."
+}

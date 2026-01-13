@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterClass" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/scripts/resources/CharacterClass.gd" id="1_char_class"]
+[ext_resource type="Resource" path="res://src/resources/skills/skill_slash.tres" id="2_skill_slash"]
+
+[resource]
+script = ExtResource("1_char_class")
+id = "class_novice"
+display_name = "Novice"
+description = "Petualang pemula yang serba bisa namun belum memiliki spesialisasi."
+icon = null
+base_hp = 50
+base_strength = 5
+base_intelligence = 5
+base_agility = 5
+base_vitality = 5
+base_resistance = 5
+base_dexterity = 5
+growth_hp = 10.0
+growth_strength = 1.0
+growth_intelligence = 1.0
+growth_agility = 1.0
+growth_vitality = 1.0
+growth_resistance = 1.0
+growth_dexterity = 1.0
+base_inventory_capacity = 3
+allow_combat = true
+innate_skills = Array[Resource]([ExtResource("2_skill_slash")])
+promotion_paths = Array[Resource]([])

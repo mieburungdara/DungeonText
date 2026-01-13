@@ -1,0 +1,26 @@
+{
+  "id": "monster_slime",
+  "name": "Green Slime",
+  "type": "Beast",
+  "rarity": "Common",
+  "stats": {
+    "strength": 3,
+    "intelligence": 2,
+    "agility": 5,
+    "vitality": 10,
+    "resistance": 2,
+    "dexterity": 5
+  },
+  "detection_range_grids": 3,
+  "attack_range_grids": 1,
+  "behavior_personality": "Aggressive",
+  "skills": ["skill_slash"],
+  "time_influence": {
+    "day": { "stat_modifier": 1.0 },
+    "night": { "stat_modifier": 0.5, "detection_modifier": 0.5 }
+  },
+  "drop_table": [
+    { "item_id": "item_hp_potion_001", "chance": 0.1, "amount": 1 }
+  ],
+  "icon_id": "icon_beast_slime"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "kingdom_aethelgard",
+  "name": "Kingdom of Aethelgard",
+  "description": "Kerajaan ksatria yang menjunjung tinggi kehormatan. Memiliki disiplin militer yang sangat kuat.",
+  "parent_continent_id": "continent_central_valoria",
+  "capital_city_id": "loc_city_aethelgard_prime",
+  "reputation_level": 0,
+  "moral_alignment_bias": "Positive"
+}

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/scripts/resources/MonsterData.gd" id="1_monster_data"]
+[ext_resource type="Resource" path="res://src/resources/skills/skill_quick_step.tres" id="2_skill_quick"]
+
+[resource]
+script = ExtResource("1_monster_data")
+id = "monster_goblin_thief"
+display_name = "Goblin Thief"
+type = "Goblin"
+rarity = "Common"
+icon = null
+strength = 6
+intelligence = 8
+agility = 15
+vitality = 8
+resistance = 4
+dexterity = 12
+detection_range_grids = 4
+attack_range_grids = 1
+behavior_personality = "Evasive"
+skills = Array[Resource]([ExtResource("2_skill_quick")])
+day_stat_modifier = 1.0
+night_stat_modifier = 1.2
+night_detection_modifier = 0.7
+drop_table = Array[Dictionary]([])

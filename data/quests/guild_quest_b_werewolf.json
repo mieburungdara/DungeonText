@@ -1,0 +1,21 @@
+{
+  "id": "guild_quest_b_042",
+  "title": "Terror of the Night",
+  "description": "Seekor Werewolf ganas terlihat menyerang ternak warga saat malam hari. Musnahkan ancaman tersebut.",
+  "type": "Guild",
+  "ranking_required": "B",
+  "time_restriction": "Night Only",
+  "objectives": [
+    {
+      "type": "Kill",
+      "target_id": "monster_werewolf_alpha",
+      "amount": 1
+    }
+  ],
+  "rewards": {
+    "gold": 5000,
+    "exp_party": 2000,
+    "guild_reputation": 100
+  },
+  "moral_impact": 10
+}

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/scripts/resources/LocationData.gd" id="1_location_data"]
+
+[resource]
+script = ExtResource("1_location_data")
+id = "loc_village_oakheart"
+display_name = "Oakheart Village"
+type = "Village"
+description = "Desa yang terkenal dengan pohon ek kuno raksasa di tengahnya."
+parent_kingdom_id = "kingdom_aethelgard"
+has_tavern = false
+has_guild = false
+has_shop = true
+has_teleport = false
+teleport_cost = 0
+connected_north = ""
+connected_south = ""
+connected_east = "loc_city_aethelgard"
+connected_west = ""
+monster_pool = Array[Resource]([])
+rare_monster_pool = Array[Resource]([])
+plant_pool = Array[Resource]([])
+spawn_points = Array[Vector2]([])

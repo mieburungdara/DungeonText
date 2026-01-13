@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterClass" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/scripts/resources/CharacterClass.gd" id="1_char_class"]
+[ext_resource type="Resource" path="res://src/resources/skills/skill_quick_step.tres" id="2_skill_quick"]
+
+[resource]
+script = ExtResource("1_char_class")
+id = "class_thief"
+display_name = "Thief"
+description = "Ahli penyusupan yang lincah dan cepat dalam mengambil tindakan."
+icon = null
+base_hp = 40
+base_strength = 4
+base_intelligence = 4
+base_agility = 9
+base_vitality = 5
+base_resistance = 3
+base_dexterity = 8
+growth_hp = 8.0
+growth_strength = 0.8
+growth_intelligence = 0.8
+growth_agility = 2.0
+growth_vitality = 0.8
+growth_resistance = 0.5
+growth_dexterity = 1.5
+base_inventory_capacity = 5
+allow_combat = true
+innate_skills = Array[Resource]([ExtResource("2_skill_quick")])
+promotion_paths = Array[Resource]([])

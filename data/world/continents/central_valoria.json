@@ -1,0 +1,7 @@
+{
+  "id": "continent_central_valoria",
+  "name": "Valoria",
+  "description": "Benua tengah yang menjadi pusat peradaban manusia dengan padang rumput luas dan pegunungan tinggi.",
+  "kingdom_ids": ["kingdom_aethelgard", "kingdom_dark_reach"],
+  "climate_base": "Temperate"
+}

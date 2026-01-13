@@ -1,0 +1,13 @@
+{
+  "id": "skill_quick_step",
+  "name": "Quick Step",
+  "description": "Pergerakan sangat cepat yang memungkinkan karakter berpindah grid dengan efisiensi tinggi.",
+  "type": "Active",
+  "target_type": "Self",
+  "aoe_shape": "None",
+  "aoe_size": 1,
+  "cooldown_duration": 4.0,
+  "stat_scaling": "agility",
+  "element": "Physical",
+  "animation_trigger": "dash_anim"
+}

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/scripts/resources/ItemData.gd" id="1_item_data"]
+
+[resource]
+script = ExtResource("1_item_data")
+id = "item_sturdy_pickaxe"
+display_name = "Sturdy Pickaxe"
+description = "Alat tambang berkualitas untuk mengumpulkan bijih mineral."
+type = "Tool"
+rarity = "Common"
+icon = null
+price_gold = 100
+bonus_strength = 0
+bonus_intelligence = 0
+bonus_agility = 0
+bonus_vitality = 0
+bonus_resistance = 0
+bonus_dexterity = 0
+recovery_amount = 0
+recovery_type = "Health"
+job_type = "Mining"
+speed_multiplier = 1.2

@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://transit_map_scene"]
+[gd_scene load_steps=2 format=3 uid="uid://cclvwujhrffif"]
 
-[ext_resource type="Script" path="res://src/ui/TransitMap.gd" id="1_transit_map"]
+[ext_resource type="Script" uid="uid://hpm30ggvwbho" path="res://src/ui/TransitMap.gd" id="1_transit_map"]
 
 [node name="TransitMap" type="Control"]
 layout_mode = 3
@@ -130,5 +130,3 @@ offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "Tutup"
-
-

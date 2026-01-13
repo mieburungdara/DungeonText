@@ -1,0 +1,15 @@
+{
+  "id": "skill_potion_throw",
+  "name": "Potion Throw",
+  "description": "Melemparkan ramuan penyembuh ke arah rekan tim yang terluka.",
+  "type": "Active",
+  "target_type": "Ally",
+  "aoe_shape": "None",
+  "aoe_size": 1,
+  "cooldown_duration": 5.0,
+  "max_throw_range": 5,
+  "healing_multiplier": 1.2,
+  "stat_scaling": "dexterity",
+  "element": "Holy",
+  "animation_trigger": "throw_anim"
+}

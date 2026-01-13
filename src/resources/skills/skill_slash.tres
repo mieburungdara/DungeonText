@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/scripts/resources/SkillData.gd" id="1_skill_data"]
+
+[resource]
+script = ExtResource("1_skill_data")
+id = "skill_slash"
+display_name = "Slash"
+description = "Serangan pedang standar."
+icon = null
+type = "Active"
+target_type = "Enemy"
+cooldown_duration = 3.0
+damage_multiplier = 1.5
+element = "Physical"
+stat_scaling = "strength"
+aoe_shape = "None"
+aoe_size = 1
+stealth_duration_grids = 0
+max_throw_range = 0
+healing_multiplier = 0.0
+animation_trigger = "slash_anim"

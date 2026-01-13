@@ -1,0 +1,8 @@
+{
+  "track_id": "combat_initialization_20260112",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-01-12T13:06:00Z",
+  "updated_at": "2026-01-12T13:06:00Z",
+  "description": "Implementasi Inisialisasi, Spawning, dan Loading Screen Combat"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "skill_fireball",
+  "name": "Fireball",
+  "description": "Bola api yang meledak dan memberikan damage besar pada area tertentu.",
+  "type": "Active",
+  "target_type": "Enemy",
+  "aoe_shape": "Horizontal",
+  "aoe_size": 3,
+  "cooldown_duration": 8.0,
+  "damage_multiplier": 2.5,
+  "stat_scaling": "intelligence",
+  "element": "Fire",
+  "animation_trigger": "fireball_anim"
+}

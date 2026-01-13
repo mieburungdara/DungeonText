@@ -1,0 +1,18 @@
+{
+  "id": "building_defense_tower",
+  "name": "Defense Tower",
+  "description": "Menara pertahanan yang secara otomatis menembaki monster yang mendekati wilayah kota.",
+  "grid_size": {
+    "width": 3,
+    "height": 3
+  },
+  "base_hp": 800,
+  "attack_range_grids": 5,
+  "attack_damage_base": 25,
+  "attack_cooldown": 2.0,
+  "upgrade_requirements": {
+    "gold_base": 800,
+    "wood_base": 300,
+    "stone_base": 500
+  }
+}

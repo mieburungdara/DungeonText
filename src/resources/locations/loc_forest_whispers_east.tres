@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="LocationData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/scripts/resources/LocationData.gd" id="1_location_data"]
+[ext_resource type="Resource" path="res://src/resources/monsters/monster_slime.tres" id="2_monster_slime"]
+[ext_resource type="Resource" path="res://src/resources/monsters/monster_wild_wolf.tres" id="3_monster_wolf"]
+
+[resource]
+script = ExtResource("1_location_data")
+id = "loc_forest_whispers_east"
+display_name = "Forest of Whispers (East)"
+type = "Transit_Forest"
+description = "Hutan lebat di sisi timur kerajaan. Suara angin di sini terdengar seperti bisikan misterius."
+parent_kingdom_id = "kingdom_aethelgard"
+has_tavern = false
+has_guild = false
+has_shop = false
+has_teleport = false
+teleport_cost = 0
+connected_north = "loc_ruins_of_old_keep"
+connected_south = ""
+connected_east = ""
+connected_west = "loc_village_start"
+monster_pool = Array[Resource]([ExtResource("2_monster_slime"), ExtResource("3_monster_wolf")])
+rare_monster_pool = Array[Resource]([])
+plant_pool = Array[Resource]([])
+spawn_points = Array[Vector2]([Vector2(200, 200), Vector2(400, 150), Vector2(600, 250), Vector2(800, 100), Vector2(1000, 300), Vector2(300, 450), Vector2(500, 500), Vector2(700, 400), Vector2(900, 550), Vector2(150, 400)])

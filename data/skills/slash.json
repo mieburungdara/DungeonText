@@ -1,0 +1,14 @@
+{
+  "id": "skill_slash",
+  "name": "Slash",
+  "description": "Serangan pedang standar yang mengincar satu target di depan.",
+  "type": "Active",
+  "target_type": "Enemy",
+  "aoe_shape": "None",
+  "aoe_size": 1,
+  "cooldown_duration": 3.0,
+  "damage_multiplier": 1.5,
+  "stat_scaling": "strength",
+  "element": "Physical",
+  "animation_trigger": "slash_anim"
+}

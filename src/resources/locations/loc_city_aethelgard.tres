@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/scripts/resources/LocationData.gd" id="1_location_data"]
+
+[resource]
+script = ExtResource("1_location_data")
+id = "loc_city_aethelgard"
+display_name = "City of Aethelgard"
+type = "City"
+description = "Ibu kota kerajaan yang megah dengan menara pertahanan yang tinggi."
+parent_kingdom_id = "kingdom_aethelgard"
+has_tavern = true
+has_guild = true
+has_shop = true
+has_teleport = true
+teleport_cost = 100
+connected_north = "loc_forest_whispers"
+connected_south = ""
+connected_east = "loc_village_start"
+connected_west = "loc_village_oakheart"
+monster_pool = Array[Resource]([])
+rare_monster_pool = Array[Resource]([])
+plant_pool = Array[Resource]([])
+spawn_points = Array[Vector2]([])

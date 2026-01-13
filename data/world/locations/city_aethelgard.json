@@ -1,0 +1,17 @@
+{
+  "id": "loc_city_aethelgard_prime",
+  "name": "Aethelgard Prime",
+  "type": "City",
+  "parent_kingdom_id": "kingdom_aethelgard",
+  "features": {
+    "has_tavern": true,
+    "has_guild": true,
+    "has_shop": true,
+    "has_teleport": true,
+    "teleport_cost": 200
+  },
+  "connected_locations": {
+    "north": "loc_forest_whispers",
+    "east": "loc_village_oakheart"
+  }
+}

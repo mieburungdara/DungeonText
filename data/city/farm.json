@@ -1,0 +1,17 @@
+{
+  "id": "building_farm",
+  "name": "Alchemy Farm",
+  "description": "Lahan pertanian khusus untuk memproduksi bahan-bahan ramuan Alchemy secara otomatis.",
+  "grid_size": {
+    "width": 3,
+    "height": 3
+  },
+  "base_hp": 300,
+  "production_rate_seconds": 60,
+  "production_items": ["item_herb_basic", "item_root_extract"],
+  "upgrade_requirements": {
+    "gold_base": 400,
+    "wood_base": 500,
+    "stone_base": 100
+  }
+}

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/scripts/resources/SkillData.gd" id="1_skill_data"]
+
+[resource]
+script = ExtResource("1_skill_data")
+id = "skill_heavy_slash"
+display_name = "Heavy Slash"
+description = "Serangan kuat dengan area vertikal."
+icon = null
+type = "Active"
+target_type = "Enemy"
+cooldown_duration = 6.0
+damage_multiplier = 2.0
+element = "Physical"
+stat_scaling = "strength"
+aoe_shape = "Vertical"
+aoe_size = 3
+stealth_duration_grids = 0
+max_throw_range = 0
+healing_multiplier = 0.0
+animation_trigger = "heavy_slash_anim"

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MonsterData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/scripts/resources/MonsterData.gd" id="1_monster_data"]
+[ext_resource type="Resource" path="res://src/resources/skills/skill_slash.tres" id="2_skill_slash"]
+
+[resource]
+script = ExtResource("1_monster_data")
+id = "monster_wild_wolf"
+display_name = "Wild Wolf"
+type = "Beast"
+rarity = "Common"
+icon = null
+base_hp = 60
+strength = 8
+intelligence = 4
+agility = 15
+vitality = 15
+resistance = 5
+dexterity = 12
+detection_range_grids = 5
+attack_range_grids = 1
+behavior_personality = "Aggressive"
+skills = Array[Resource]([ExtResource("2_skill_slash")])
+day_stat_modifier = 1.0
+night_stat_modifier = 1.5
+night_detection_modifier = 1.2
+drop_table = Array[Dictionary]([])

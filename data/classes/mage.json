@@ -1,0 +1,25 @@
+{
+  "id": "class_mage",
+  "name": "Mage",
+  "description": "Ahli sihir yang mengendalikan elemen untuk menghancurkan musuh dari jarak jauh.",
+  "base_stats": {
+    "strength": 3,
+    "intelligence": 20,
+    "agility": 10,
+    "vitality": 8,
+    "resistance": 15,
+    "dexterity": 12
+  },
+  "stat_gain_per_level": {
+    "strength": 0.5,
+    "intelligence": 3.5,
+    "agility": 1.5,
+    "vitality": 1.0,
+    "resistance": 2.0,
+    "dexterity": 1.8
+  },
+  "base_inventory_capacity": 3,
+  "innate_skills": ["skill_fireball"],
+  "allow_combat": true,
+  "promotion_paths": ["class_wizard", "class_sorcerer"]
+}
