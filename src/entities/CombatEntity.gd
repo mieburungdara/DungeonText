@@ -2,14 +2,30 @@ extends Node2D
 class_name CombatEntity
 
 # -----------------------------------------------------------------------------
-# CombatEntity.gd - Fondasi Dasar untuk Karakter dan Monster
-# Mengatur statistik, Trait, Behavior, dan pergerakan di atas Grid.
+# CombatEntity.gd
+# Mengelola seluruh logika statistik, perilaku AI otomatis baik di mode
+# penjelajahan map maupun di dalam pertempuran grid yang masif.
+# Menggunakan Resource (.tres) untuk data statis.
 # -----------------------------------------------------------------------------
 
-# Preload scene UI
+# Sinyal untuk komunikasi antar modul
+signal hp_changed(new_hp, max_hp)
+signal action_performed(action_name)
+signal died(entity_id)
+
+# Preload aset scene pendukung
 const FloatingTextScene = preload("res://src/scenes/ui_elements/FloatingText.tscn")
 
-# Statistik Utama
+# Node visual internal yang diinisialisasi saat ready
+@onready var visual_sprite: Sprite2D = $VisualSprite
+@onready var health_bar_fill: ColorRect = $HealthBar/Fill
+@onready var impact_particles: GPUParticles2D = $ImpactParticles
+
+# Data Sumber (Resource)
+var character_class: CharacterClass
+var monster_data: MonsterData
+
+# --- STATISTIK KARAKTER ---
 var strength: int = 0
 var intelligence: int = 0
 var agility: int = 0
@@ -17,503 +33,383 @@ var vitality: int = 0
 var resistance: int = 0
 var dexterity: int = 0
 
-# Status Kesehatan
+# --- STATUS KESEHATAN DAN IDENTITAS ---
 var current_hp: float = 0.0
 var max_hp: float = 0.0
+var entity_id: String = ""
+var entity_name: String = ""
 
-# Kepribadian
+# --- KEPRIBADIAN DAN SIFAT (TRAITS) ---
 var permanent_traits: Array = []
 var dynamic_traits: Array = []
 var primary_role: String = "Novice"
 var personality_bias: String = "Aggressive"
 
-# Logika
+# --- LOGIKA PERTEMPURAN ---
+var grid_position: Vector2i = Vector2i.ZERO
 var is_heavy_unit: bool = false
 var stealth_remaining_grids: int = 0
 var action_bar: float = 0.0
 var skill_cooldowns: Dictionary = {}
-var active_skills: Array = []
+var active_skills: Array[SkillData] = [] # Array of Resources!
 
-# Referensi Grid & Identitas
-var grid_position: Vector2i = Vector2i.ZERO
-var entity_id: String = ""
-var entity_name: String = ""
-
-# --- MAP EXPLORATION AI STATE ---
+# --- STATE AI PENJELAJAHAN MAP ---
+var is_in_map_mode: bool = false
 var spawn_origin: Vector2 = Vector2.ZERO
-var territory_radius: float = 150.0  # Batas maksimal bergerak dari spawn_origin
-var is_returning: bool = false  # Flag saat sedang berjalan kembali ke asal
-var is_chasing: bool = false  # Flag saat sedang mengejar pemain
-var is_in_map_mode: bool = false  # Flag untuk membedakan mode map dan combat
-var player_node: Node2D = null  # Referensi ke pemain untuk deteksi jarak
-var aggro_radius: float = 200.0  # Jarak deteksi untuk mengejar
-# --------------------------------
+var territory_radius: float = 150.0
+var aggro_radius: float = 200.0
+var is_chasing: bool = false
+var is_returning: bool = false
+var player_node: Node2D = null
 
-# Timer Internal untuk Map AI
+# --- TIMER INTERNAL AI ---
 var _wandering_timer: float = 0.0
 var _next_wander_time: float = 0.0
 
-# Node Visual
-@onready var visual_sprite: Sprite2D = $VisualSprite
-@onready var health_bar_fill: ColorRect = $HealthBar/Fill
-@onready var impact_particles: GPUParticles2D = $ImpactParticles
-
-# --- DEBUG TOOLS ---
-@export var debug_trigger_damage: bool = false:
-	set(value):
-		if value == true:
-			take_damage(20)
-			debug_trigger_damage = false
-# --------------------
-
-# Referensi Internal
+# --- DEBUG DAN ALAT BANTU ---
 var _combat_manager = null
+@export var debug_trigger_damage: bool = false:
+    set(value):
+        if value == true:
+            take_damage(20)
+            debug_trigger_damage = false
 
-signal hp_changed(new_hp, max_hp)
-signal action_performed(action_name)
-signal died(entity_id)
 
+# --- LIFECYCLE FUNCTIONS ---
 
 func _ready():
-	# Randomize next wander time awal
-	_next_wander_time = randf_range(2.0, 5.0)
-	hp_changed.connect(_on_hp_changed)
-	_setup_visuals()
-	print("[%s] Entity Ready. Role: %s" % [name, primary_role])
-
-
-func _setup_visuals():
-	if has_node("VisualSprite"):
-		visual_sprite = get_node("VisualSprite")
-	else:
-		visual_sprite = Sprite2D.new()
-		visual_sprite.name = "VisualSprite"
-		add_child(visual_sprite)
-
-	if Engine.has_singleton("AssetManager"):
-		var icon_id = "icon_" + primary_role.to_lower()
-		visual_sprite.texture = AssetManager.get_sprite_texture(icon_id)
-
-
-func initialize(char_data: Dictionary, class_data: Dictionary):
-	entity_id = char_data.get("id", "unknown")
-	entity_name = char_data.get("name", "Unnamed")
-	primary_role = class_data.get("name", "Novice")
-
-	var base = class_data.get("base_stats", {})
-	var allocated = char_data.get("allocated_stats", {})
-
-	strength = base.get("strength", 0) + allocated.get("strength", 0)
-	intelligence = base.get("intelligence", 0) + allocated.get("intelligence", 0)
-	agility = base.get("agility", 0) + allocated.get("agility", 0)
-	vitality = base.get("vitality", 0) + allocated.get("vitality", 0)
-	resistance = base.get("resistance", 0) + allocated.get("resistance", 0)
-	dexterity = base.get("dexterity", 0) + allocated.get("dexterity", 0)
-
-	var traits = char_data.get("traits", {})
-	permanent_traits = (
-		traits.get("permanent", {}).get("positive", [])
-		+ traits.get("permanent", {}).get("negative", [])
-	)
-	dynamic_traits = (
-		traits.get("dynamic", {}).get("trauma", []) + traits.get("dynamic", {}).get("glory", [])
-	)
-	active_skills = class_data.get("innate_skills", []) + char_data.get("learned_skills", [])
-
-	if primary_role in ["Swordman", "Paladin", "Porter"]:
-		is_heavy_unit = true
-
-	recalculate_derived_stats()
-
-	if char_data.has("icon_id") and Engine.has_singleton("AssetManager"):
-		visual_sprite.texture = AssetManager.get_sprite_texture(char_data["icon_id"])
-
-
-func initialize_for_test(manager):
-	_combat_manager = manager
-
-
-func recalculate_derived_stats():
-	max_hp = 50.0 + (float(vitality) * 10.0)
-	current_hp = max_hp
-	emit_signal("hp_changed", current_hp, max_hp)
-
-
-func calculate_damage(target: CombatEntity, multiplier: float, element: String) -> float:
-	var base_power = strength if element == "Physical" else intelligence
-	var raw_damage = float(base_power) * multiplier
-	var damage = raw_damage - float(target.resistance)
-	return max(1.0, damage)
-
-
-func take_damage(amount: float, element: String = "Physical"):
-	current_hp -= amount
-	if current_hp < 0:
-		current_hp = 0
-
-	emit_signal("hp_changed", current_hp, max_hp)
-
-	# Memunculkan teks melayang (Merah untuk damage)
-	spawn_floating_text(str(int(amount)), Color.RED)
-
-	# Memicu efek partikel benturan
-	if impact_particles:
-		impact_particles.restart()
-		impact_particles.emitting = true
-
-	# Memicu partikel elemen
-	_trigger_elemental_particles(element)
-
-	if current_hp <= 0:
-		current_hp = 0
-		emit_signal("died", entity_id)
-		if Engine.has_singleton("GlobalSignals"):
-			GlobalSignals.emit_signal("party_member_died", entity_id)
-
-
-func _trigger_elemental_particles(element: String):
-	print("[%s] Pemicu partikel elemen: %s" % [entity_name, element])
-	# TODO: Implementasi GPUParticles2D nyata berdasarkan elemen.
-	# Untuk saat ini hanya output debug dan shader warna sederhana.
-	match element:
-		"Physical":
-			_apply_hit_flash()
-		"Fire":
-			_apply_burn_effect()
-		"Ice":
-			_apply_freeze_effect()
-
-
-func _apply_hit_flash():
-	# Visual feedback saat terkena serangan fisik
-	if visual_sprite:
-		var tween = create_tween()
-		tween.tween_property(visual_sprite, "modulate", Color.RED, 0.1)
-		tween.tween_property(visual_sprite, "modulate", Color.WHITE, 0.1)
-
-
-func _apply_burn_effect():
-	# TODO: Aktifkan Shader Api
-	print("   > Visual: Efek Burn (Shader Merah) Aktif.")
-
-
-func _apply_freeze_effect():
-	# TODO: Aktifkan Shader Es
-	print("   > Visual: Efek Freeze (Shader Biru) Aktif.")
-
-
-func spawn_floating_text(text: String, color: Color):
-	var ft = FloatingTextScene.instantiate()
-	ft.position = Vector2(0, -20)  # Muncul sedikit di atas karakter
-	add_child(ft)
-	ft.setup(text, color)
-
-
-func _on_hp_changed(new_hp, m_hp):
-	if health_bar_fill:
-		var ratio = clamp(new_hp / m_hp, 0.0, 1.0)
-		health_bar_fill.size.x = ratio * 32.0
-		if ratio < 0.3:
-			health_bar_fill.color = Color(0.8, 0.2, 0.2)
-		else:
-			health_bar_fill.color = Color(0.2, 0.8, 0.2)
+    _next_wander_time = randf_range(2.0, 5.0)
+    hp_changed.connect(_on_hp_changed)
+    _setup_visuals()
+    print("[%s] Entity Ready. Peran: %s" % [name, primary_role])
 
 
 func _process(delta):
-	if current_hp > 0:
-		if is_in_map_mode:
-			_process_map_ai(delta)
-		else:
-			process_action_timing(delta)
-			process_cooldowns(delta)
+    if current_hp > 0:
+        if is_in_map_mode:
+            _process_map_ai(delta)
+        else:
+            _process_combat_timing(delta)
 
+
+# --- LOGIKA AI MAP (PENJELAJAHAN) ---
 
 func _process_map_ai(delta: float):
-	# Prioritas 1: Logika Kembali ke Titik Asal
-	if is_returning:
-		_handle_returning(delta)
-		return
+    if is_returning:
+        _handle_returning_logic(delta)
+        return
 
-	# Prioritas 2: Cek Deteksi Pemain (Aggro)
-	if player_node and not is_chasing:
-		var dist_to_player = position.distance_to(player_node.position)
-		if dist_to_player < aggro_radius:
-			is_chasing = true
-			# Hentikan Tween wandering jika ada
-			var tw = get_tree().get_processed_tweens()
-			for t in tw:
-				if t.is_valid():
-					t.kill()
-			print("[%s] AGGRO! Mengejar pemain." % entity_name)
+    if player_node and not is_chasing:
+        var dist = position.distance_to(player_node.position)
+        if dist < aggro_radius:
+            _start_chasing_player()
 
-	# Prioritas 3: Logika Pengejaran
-	if is_chasing:
-		_handle_chasing(delta)
-		return
+    if is_chasing:
+        _handle_chasing_logic(delta)
+        return
 
-	# Prioritas 4: Logika Wandering (Patroli Lokal)
-	_wandering_timer += delta
-	if _wandering_timer >= _next_wander_time:
-		_wandering_timer = 0.0
-		_next_wander_time = randf_range(3.0, 7.0)  # Jeda istirahat acak
-		ai_wandering()
-
-
-func _handle_chasing(delta: float):
-	if not player_node:
-		is_chasing = false
-		return
-
-	var dist_to_player = position.distance_to(player_node.position)
-	var dist_to_origin = position.distance_to(spawn_origin)
-
-	# Batas pengejaran (Keluar radius aggro atau keluar batas teritorial maksimal)
-	if dist_to_player > aggro_radius * 1.5 or dist_to_origin > territory_radius * 2.5:
-		is_chasing = false
-		is_returning = true
-		print("[%s] Pemain terlalu jauh. Kembali ke asal." % entity_name)
-		return
-
-	# Gerak ke arah pemain secara responsif (Kecepatan kejar 100 px/s)
-	var dir = (player_node.position - position).normalized()
-	position += dir * 100.0 * delta
-
-
-func _handle_returning(delta: float):
-	var dist_to_origin = position.distance_to(spawn_origin)
-	if dist_to_origin < 5.0:
-		is_returning = false
-		print("[%s] Kembali berpatroli di asal." % entity_name)
-		return
-
-	# Gerak kembali ke spawn_origin (Kecepatan kembali 80 px/s)
-	var dir = (spawn_origin - position).normalized()
-	position += dir * 80.0 * delta
+    _wandering_timer += delta
+    if _wandering_timer >= _next_wander_time:
+        _wandering_timer = 0.0
+        _next_wander_time = randf_range(3.0, 7.0)
+        ai_wandering()
 
 
 func ai_wandering():
-	# Pastikan monster memiliki titik asal
-	if spawn_origin == Vector2.ZERO:
-		spawn_origin = position
+    if spawn_origin == Vector2.ZERO:
+        spawn_origin = position
 
-	# Pilih titik target acak di dalam jangkauan territory_radius
-	var angle = randf() * PI * 2.0
-	var dist = randf() * territory_radius
-	var target_pos = spawn_origin + Vector2(cos(angle), sin(angle)) * dist
+    var angle = randf() * PI * 2.0
+    var dist = randf() * territory_radius
+    var target_pos = spawn_origin + Vector2(cos(angle), sin(angle)) * dist
 
-	# Gerakkan sprite secara halus menggunakan Tween (kecepatan lambat 50 px/s)
-	var tween = create_tween()
-	var travel_dist = position.distance_to(target_pos)
-	var duration = travel_dist / 50.0
-
-	tween.tween_property(self, "position", target_pos, duration).set_trans(Tween.TRANS_SINE)
-	print("[%s] Wandering to %s" % [entity_name, str(target_pos)])
+    var tween = create_tween()
+    var duration = position.distance_to(target_pos) / 50.0
+    tween.tween_property(self, "position", target_pos, duration).set_trans(Tween.TRANS_SINE)
+    print("[%s] Patroli ke arah: %s" % [entity_name, str(target_pos)])
 
 
-func process_action_timing(delta: float):
-	var action_speed = 10.0 + (float(agility) * 0.5)
-	action_bar += action_speed * delta
-
-	if action_bar >= 100.0:
-		decide_next_action()
-		action_bar = 0.0
-
-
-func process_cooldowns(delta: float):
-	for skill_id in skill_cooldowns.keys():
-		if skill_cooldowns[skill_id] > 0:
-			skill_cooldowns[skill_id] -= delta
+func _start_chasing_player():
+    is_chasing = true
+    var active_tweens = get_tree().get_processed_tweens()
+    for t in active_tweens:
+        if t.is_valid(): t.kill()
+    print("[%s] TERDETEKSI! Mulai mengejar pemain." % entity_name)
 
 
-func get_cooldown_reduction_multiplier() -> float:
-	var reduction = float(intelligence) * 0.01
-	return clamp(1.0 - reduction, 0.5, 1.0)
+func _handle_chasing_logic(delta: float):
+    if not player_node:
+        is_chasing = false
+        return
+
+    var dist_player = position.distance_to(player_node.position)
+    var dist_origin = position.distance_to(spawn_origin)
+
+    if dist_player > aggro_radius * 1.5 or dist_origin > territory_radius * 2.5:
+        is_chasing = false
+        is_returning = true
+        print("[%s] Target lepas. Kembali ke sarang." % entity_name)
+        return
+
+    var direction = (player_node.position - position).normalized()
+    position += direction * 100.0 * delta
 
 
-func decide_next_action():
-	# 1. Cek Kondisi Khusus (Trait Coward)
-	if has_trait("Coward") and (current_hp / max_hp) < 0.3:
-		move_away_from_enemies()
-		return
+func _handle_returning_logic(delta: float):
+    var dist_origin = position.distance_to(spawn_origin)
+    if dist_origin < 5.0:
+        is_returning = false
+        print("[%s] Tiba di asal. Melanjutkan patroli." % entity_name)
+        return
 
-	# 2. SISTEM PRIORITAS SKILL OTOMATIS
-	# Iterasi daftar skill berdasarkan urutan letaknya (Slot 1 adalah prioritas tertinggi)
-	for skill_id in active_skills:
-		if skill_cooldowns.get(skill_id, 0.0) <= 0:
-			# Skill siap digunakan. Gunakan dan hentikan keputusan ronde ini.
-			try_use_skill(skill_id)
-			return  # Hentikan proses setelah satu skill dieksekusi
-
-	# 3. Logika Pergerakan Default (Jika tidak ada skill yang siap)
-	match primary_role:
-		"Porter":
-			move_away_from_enemies()
-		"Assassin":
-			approach_nearest_enemy(is_stealth_active())
-		_:
-			approach_nearest_enemy()
+    var direction = (spawn_origin - position).normalized()
+    position += direction * 80.0 * delta
 
 
-func check_and_perform_support() -> bool:
-	return false
+# --- LOGIKA PERTEMPURAN (COMBAT) ---
+
+func _process_combat_timing(delta: float):
+    var action_speed = 30.0 + (float(agility) * 1.5)
+    action_bar += action_speed * delta
+    
+    for s_id in skill_cooldowns.keys():
+        if skill_cooldowns[s_id] > 0:
+            skill_cooldowns[s_id] -= delta
+
+    if action_bar >= 100.0:
+        decide_next_combat_action()
+        action_bar = 0.0
 
 
-func is_stealth_ready() -> bool:
-	return (
-		"skill_stealth" in active_skills
-		and skill_cooldowns.get("skill_stealth", 0.0) <= 0
-		and stealth_remaining_grids <= 0
-	)
+func decide_next_combat_action():
+    if has_trait("Coward") and (current_hp / max_hp) < 0.3:
+        _perform_flee_movement()
+        return
+        
+    # Gunakan skill berdasarkan urutan prioritas daftar skill
+    for skill in active_skills:
+        if skill_cooldowns.get(skill.id, 0.0) <= 0:
+            try_use_skill(skill)
+            return
+            
+    # Jika tidak ada skill siap, lakukan pergerakan default berdasarkan role
+    match primary_role:
+        "Assassin":
+            approach_nearest_enemy(is_stealth_active())
+        _:
+            approach_nearest_enemy()
 
 
-func is_stealth_active() -> bool:
-	return stealth_remaining_grids > 0
+func try_use_skill(skill_res: SkillData):
+    if not skill_res: return
+    
+    var skill_id = skill_res.id
+    
+    if skill_cooldowns.get(skill_id, 0.0) <= 0:
+        var cd_reduction = 1.0 - (float(intelligence) * 0.01)
+        skill_cooldowns[skill_id] = skill_res.cooldown_duration * clamp(cd_reduction, 0.5, 1.0)
+        
+        spawn_floating_text(skill_res.display_name, Color.CYAN)
+        
+        var target = find_nearest_enemy()
+        if target and (target.grid_position - grid_position).length_squared() <= 2.0: # Aproksimasi jarak 1-1.41
+            var dmg = calculate_damage(target, skill_res.damage_multiplier, skill_res.element)
+            target.take_damage(dmg, skill_res.element)
+            
+        emit_signal("action_performed", "Used " + skill_res.display_name)
 
 
-func approach_nearest_enemy(prefer_backline: bool = false):
-	var target_enemy = find_nearest_enemy(prefer_backline)
-	if target_enemy == null:
-		return
-
-	var target_pos = target_enemy.grid_position
-	var dist = (target_pos - grid_position).abs()
-	var total_dist = dist.x + dist.y
-
-	if total_dist <= 1:
-		return
-
-	var next_pos = grid_position
-	if dist.x > dist.y:
-		next_pos.x += sign(target_pos.x - grid_position.x)
-	else:
-		next_pos.y += sign(target_pos.y - grid_position.y)
-
-	if _combat_manager and _combat_manager.request_movement(self, next_pos):
-		move_to_grid(next_pos)
+func calculate_damage(target: Node, multiplier: float, element: String) -> float:
+    var base_power = strength if element == "Physical" else intelligence
+    var raw_damage = float(base_power) * multiplier
+    var damage = raw_damage - float(target.resistance)
+    return max(1.0, damage)
 
 
-func move_away_from_enemies():
-	var target_enemy = find_nearest_enemy()
-	if target_enemy == null:
-		return
-
-	var enemy_pos = target_enemy.grid_position
-	var diff = grid_position - enemy_pos
-
-	var escape_dir = Vector2i.ZERO
-	if abs(diff.x) >= abs(diff.y):
-		escape_dir.x = sign(diff.x) if diff.x != 0 else (1 if randf() > 0.5 else -1)
-	else:
-		escape_dir.y = sign(diff.y) if diff.y != 0 else (1 if randf() > 0.5 else -1)
-
-	var next_pos = grid_position + escape_dir
-
-	if _combat_manager and _combat_manager.request_movement(self, next_pos):
-		move_to_grid(next_pos)
+func take_damage(amount: float, element: String = "Physical"):
+    current_hp = max(0.0, current_hp - amount)
+    emit_signal("hp_changed", current_hp, max_hp)
+    spawn_floating_text(str(int(amount)), Color.RED)
+    
+    if impact_particles:
+        impact_particles.restart()
+        impact_particles.emitting = true
+        
+    if current_hp <= 0:
+        emit_signal("died", entity_id)
+        if Engine.has_singleton("GlobalSignals"):
+            GlobalSignals.emit_signal("party_member_died", entity_id)
+        queue_free()
 
 
-func find_nearest_enemy(prefer_farthest: bool = false) -> CombatEntity:
-	if _combat_manager == null:
-		return null
+# --- FUNGSI HELPER DAN VISUAL ---
 
-	var enemies = []
-	if self in _combat_manager.player_party:
-		enemies = _combat_manager.enemy_force
-	else:
-		enemies = _combat_manager.player_party
+func initialize_player(save_data: Dictionary, class_res: CharacterClass):
+    entity_id = save_data.get("id", "unknown")
+    entity_name = save_data.get("name", "Unnamed")
+    character_class = class_res
+    primary_role = class_res.display_name
+    
+    # Hitung Stat: Base (Resource) + Allocated (Save Data)
+    var allocated = save_data.get("allocated_stats", {})
+    strength = class_res.base_strength + allocated.get("strength", 0)
+    intelligence = class_res.base_intelligence + allocated.get("intelligence", 0)
+    agility = class_res.base_agility + allocated.get("agility", 0)
+    vitality = class_res.base_vitality + allocated.get("vitality", 0)
+    resistance = class_res.base_resistance + allocated.get("resistance", 0)
+    dexterity = class_res.base_dexterity + allocated.get("dexterity", 0)
+    
+    # Load Skills (Innate) dengan konversi tipe
+    active_skills.clear()
+    for skill_res in class_res.innate_skills:
+        if skill_res is SkillData:
+            active_skills.append(skill_res)
+    
+    # TODO: Load learned skills dari save data (perlu convert ID string ke Resource)
+    
+    _finalize_initialization()
 
-	var result = null
-	var extreme_dist = -1 if prefer_farthest else 99999
+func initialize_monster(data_res: MonsterData, instance_id: String):
+    entity_id = instance_id
+    entity_name = data_res.display_name
+    monster_data = data_res
+    primary_role = "Monster"
+    
+    strength = data_res.strength
+    intelligence = data_res.intelligence
+    agility = data_res.agility
+    vitality = data_res.vitality
+    resistance = data_res.resistance
+    dexterity = data_res.dexterity
+    
+    aggro_radius = float(data_res.detection_range_grids * 32) # Konversi grid ke pixel
+        
+    # Konversi Array[Resource] ke Array[SkillData] secara manual
+    active_skills.clear()
+    for skill_res in data_res.skills:
+        if skill_res is SkillData:
+            active_skills.append(skill_res)
+    
+    _finalize_initialization()
+func _finalize_initialization():
+    max_hp = 50.0 + (float(vitality) * 10.0)
+    current_hp = max_hp
+    _setup_visuals()
+    emit_signal("hp_changed", current_hp, max_hp)
 
-	for e in enemies:
-		# KRUSIAL: Abaikan unit yang sedang Stealth atau sudah mati
-		if e.current_hp <= 0 or e.is_stealth_active():
-			continue
-
-		var d = (e.grid_position - grid_position).abs()
-		var dist = d.x + d.y
-
-		if prefer_farthest:
-			if dist > extreme_dist:
-				extreme_dist = dist
-				result = e
-		else:
-			if dist < extreme_dist:
-				extreme_dist = dist
-				result = e
-
-	return result
-
-
-func move_to_grid(target_pos: Vector2i):
-	var old_pos = grid_position
-	grid_position = target_pos
-
-	if stealth_remaining_grids > 0:
-		stealth_remaining_grids -= 1
-		if stealth_remaining_grids <= 0:
-			remove_stealth_visual()
-
-	if is_heavy_unit:
-		visualize_step_movement(old_pos, target_pos)
-	else:
-		visualize_jump_movement(old_pos, target_pos)
+func _setup_visuals():
+    if not visual_sprite: return
+    visual_sprite.visible = true
+    
+    var tex: Texture2D
+    if character_class and character_class.icon:
+        tex = character_class.icon
+    elif monster_data and monster_data.icon:
+        tex = monster_data.icon
+    
+    # Fallback ke AssetManager jika Resource tidak punya icon atau null
+    if not tex and Engine.has_singleton("AssetManager"):
+        var icon_id = "icon_" + primary_role.to_lower().strip_edges()
+        tex = AssetManager.get_sprite_texture(icon_id)
+        
+    # Fallback Terakhir: Paksa Placeholder jika masih null
+    if not tex and Engine.has_singleton("AssetManager"):
+        tex = AssetManager.get_placeholder()
+        
+    if tex:
+        visual_sprite.texture = tex
 
 
-func visualize_step_movement(from: Vector2i, to: Vector2i):
-	var target_pixel_pos = Vector2(to.x * 32, to.y * 32)
-	var tween = create_tween()
-	tween.tween_property(self, "position", target_pixel_pos, 0.3).set_trans(Tween.TRANS_SINE)
+func _on_hp_changed(hp, m_hp):
+    if health_bar_fill:
+        var ratio = hp / m_hp
+        health_bar_fill.size.x = ratio * 32.0
+        health_bar_fill.color = Color.RED if ratio < 0.3 else Color.GREEN
+
+
+func find_nearest_enemy(prefer_farthest: bool = false):
+    if _combat_manager == null: return null
+    var enemies = _combat_manager.enemy_force if self in _combat_manager.player_party else _combat_manager.player_party
+    var result = null
+    var extreme_dist = -1 if prefer_farthest else 99999
+    for e in enemies:
+        if not is_instance_valid(e) or e.current_hp <= 0: continue
+        var d = (e.grid_position - grid_position).abs()
+        var dist = d.x + d.y
+        if (prefer_farthest and dist > extreme_dist) or (not prefer_farthest and dist < extreme_dist):
+            extreme_dist = dist
+            result = e
+    return result
+
+
+func approach_nearest_enemy(stealth: bool = false):
+    var target = find_nearest_enemy(stealth)
+    if target == null: return
+        
+    var target_pos = target.grid_position
+    var diff = target_pos - grid_position
+    var dist = abs(diff.x) + abs(diff.y)
+    
+    if dist <= 1:
+        if active_skills.size() > 0:
+            try_use_skill(active_skills[0])
+        return
+        
+    var next_step = Vector2i.ZERO
+    if abs(diff.x) >= abs(diff.y):
+        next_step.x = sign(diff.x)
+    else:
+        next_step.y = sign(diff.y)
+        
+    var target_grid = grid_position + next_step
+    
+    if _combat_manager and _combat_manager.request_movement(self, target_grid):
+        var old_pos = grid_position
+        grid_position = target_grid
+        
+        if is_heavy_unit:
+            visualize_step_movement(old_pos, target_grid)
+        else:
+            visualize_jump_movement(old_pos, target_grid)
+
+
+func _perform_flee_movement():
+    var target = find_nearest_enemy()
+    if target == null: return
+    
+    var diff = grid_position - target.grid_position
+    var escape_dir = Vector2i(sign(diff.x) if diff.x != 0 else 1, sign(diff.y) if diff.y != 0 else 1)
+    var target_grid = grid_position + escape_dir
+    
+    if _combat_manager and _combat_manager.request_movement(self, target_grid):
+        var old_pos = grid_position
+        grid_position = target_grid
+        visualize_jump_movement(old_pos, target_grid)
+
+
+func visualize_step_movement(_from: Vector2i, to: Vector2i):
+    create_tween().tween_property(self, "position", Vector2(to * 32), 0.2)
 
 
 func visualize_jump_movement(from: Vector2i, to: Vector2i):
-	var target_pixel_pos = Vector2(to.x * 32, to.y * 32)
-	var jump_peak = (Vector2(from * 32) + target_pixel_pos) / 2.0
-	jump_peak.y -= 16.0
-
-	var tween = create_tween()
-	tween.set_parallel(false)
-	tween.tween_property(self, "position", jump_peak, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(
-		Tween.EASE_OUT
-	)
-	(
-		tween
-		. tween_property(self, "position", target_pixel_pos, 0.15)
-		. set_trans(Tween.TRANS_QUAD)
-		. set_ease(Tween.EASE_IN)
-	)
+    var target = Vector2(to * 32)
+    var peak = (Vector2(from * 32) + target) / 2.0
+    peak.y -= 15.0
+    var tween = create_tween()
+    tween.tween_property(self, "position", peak, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    tween.tween_property(self, "position", target, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
-func try_use_skill(skill_id: String):
-	var base_cd = 5.0
-
-	if Engine.has_singleton("DataLoader"):
-		var skill_data = DataLoader.load_skill_data(skill_id)
-		if not skill_data.is_empty():
-			base_cd = skill_data.get("cooldown_duration", 5.0)
-
-	if skill_cooldowns.get(skill_id, 0.0) <= 0:
-		skill_cooldowns[skill_id] = base_cd * get_cooldown_reduction_multiplier()
-
-		# Visualisasi nama skill yang digunakan
-		spawn_floating_text(skill_id.replace("skill_", "").capitalize(), Color.CYAN)
-
-		if skill_id == "skill_stealth":
-			stealth_remaining_grids = 5
-			apply_stealth_visual()
-
-		emit_signal("action_performed", "Used " + skill_id)
+func spawn_floating_text(txt: String, color: Color):
+    var ft = FloatingTextScene.instantiate()
+    ft.position = Vector2(0, -20)
+    add_child(ft)
+    ft.setup(txt, color)
 
 
 func has_trait(trait_name: String) -> bool:
-	return trait_name in permanent_traits or trait_name in dynamic_traits
+    return trait_name in permanent_traits
 
 
-func apply_stealth_visual():
-	if visual_sprite:
-		visual_sprite.modulate.a = 0.5
-
-
-func remove_stealth_visual():
-	if visual_sprite:
-		visual_sprite.modulate.a = 1.0
+func is_stealth_active() -> bool:
+    return stealth_remaining_grids > 0
